@@ -68,7 +68,7 @@ $this->xprinter->add_header($header);
 //--- ฝากขาย โอนเข้าคลังฝากขาย เบิกแปรสภาพ เข้าคลังแปรสภาพ  ยืม เข้าคลังยืม
 //--- รายการที่จะพิมพ์ต้องเอามาจากการสั่งสินค้า เปรียบเทียบ กับยอดตรวจ ที่เท่ากัน หรือ ตัวที่น้อยกว่า
 
-$subtotal_row = 4;
+$subtotal_row = 3;
 
 
 $row = $this->xprinter->row;
@@ -287,19 +287,8 @@ while($total_page > 0 )
 	$sub_disc .= '</td>';
 	array_push($subTotal, array($sub_disc));
 
-  //--- Vat
-	// if($order->vat_type != 'N')
-	// {
-	// 	$sub_disc  = '<td class="subtotal">';
-	// 	$sub_disc .=  '<strong>ภาษีมูลค่าเพิ่ม &nbsp;'.$order->vat_rate.' %</strong>';
-	// 	$sub_disc .= '</td>';
-	// 	$sub_disc .= '<td class="subtotal text-right">';
-	// 	$sub_disc .=  $vatSum;
-	// 	$sub_disc .= '</td>';
-	// 	array_push($subTotal, array($sub_disc));
-	// }
-
-  $first_row = ""; //$use_vat ? "" : "subtotal-first-row";
+  
+  $first_row = "";
 	//--- ยอดสุทธิ
 	$sub_net  = "";
   $sub_net .= '<td class="subtotal subtotal-last-row '.$first_row.'">';

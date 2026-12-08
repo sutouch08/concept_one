@@ -201,7 +201,7 @@ while($total_page > 0 )
     if( ! empty($rs) )
     {
 			$price = $rs->VatType == 'E' ? $rs->Price : $rs->PriceAfVAT;
-			$lineTotal = $rs->VatType == 'E' ? $rs->LineTotal : add_vat($rs->LineTotal, $rs->VatRate, 'E');
+			$lineTotal = $rs->VatType == 'E' ? $rs->LineTotal : add_vat($rs->LineTotal, $rs->VatRate);
 
 			$data = array(
 				$n,
@@ -237,8 +237,7 @@ while($total_page > 0 )
 		$dpm_amount = number($dpmAmount, 2);
 		$total_vat_amount = number($order->VatSum - $dpmVatSum, 2);
 		$docTotal = $order->DocTotal - $dpmAmount;
-		$totalBfTax = $order->vat_type == 'E' ? ($docTotal - ($order->VatSum - $dpmVatSum)) : remove_vat($docTotal);
-		$totalBfTax = number($totalBfTax, 2);
+		$totalBfTax = number($docTotal - ($order->VatSum - $dpmVatSum), 2);
 		$net_amount = number($docTotal, 2);
     $remark = "";
 		$baht_text = "(".baht_text($docTotal).")";

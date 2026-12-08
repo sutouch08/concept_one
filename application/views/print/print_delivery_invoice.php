@@ -1,7 +1,7 @@
 <?php
 
 $total_row 	= empty($details) ? 0 :count($details);
-$row_span = 4;
+$row_span = 3;
 
 $config 		= array(
 	"row" => 11, //8,
@@ -27,7 +27,7 @@ $this->iprinter->add_title($title);
 //--- ฝากขาย โอนเข้าคลังฝากขาย เบิกแปรสภาพ เข้าคลังแปรสภาพ  ยืม เข้าคลังยืม
 //--- รายการที่จะพิมพ์ต้องเอามาจากการสั่งสินค้า เปรียบเทียบ กับยอดตรวจ ที่เท่ากัน หรือ ตัวที่น้อยกว่า
 
-$subtotal_row = 4;
+$subtotal_row = 3;
 
 
 $row 		     = $this->iprinter->row;
@@ -192,7 +192,7 @@ while($total_page > 0 )
     if( ! empty($rs) )
     {
 			$price = $rs->VatType == 'E' ? $rs->Price : $rs->PriceAfVAT;
-			$lineTotal = $rs->VatType == 'E' ? $rs->LineTotal : add_vat($rs->LineTotal, $rs->VatRate, 'E');
+			$lineTotal = $rs->VatType == 'E' ? $rs->LineTotal : add_vat($rs->LineTotal, $rs->VatRate);
 
 			$data = array(
 				$n,
@@ -225,8 +225,7 @@ while($total_page > 0 )
 		$totalBfDisc = number($total_amount, 2);
 		$billDiscAmount = number($order->DiscSum, 2);
 		$total_vat_amount = number($order->VatSum, 2);
-		$totalBfTax = $order->vat_type == 'E' ? ($order->DocTotal - $order->VatSum) - $order->DiscSum : $order->DocTotal - $order->DiscSum;
-		$totalBfTax = number($totalBfTax, 2);
+		$totalBfTax = number($total_amount - $order->DiscSum, 2);
 		$net_amount = number($order->DocTotal, 2);
     $remark = "";
 		$baht_text = "(".baht_text($order->DocTotal).")";
@@ -268,25 +267,15 @@ while($total_page > 0 )
   array_push($subTotal, array($sub_disc));
 
 	//--- มูลค่าหลังส่วนลด ก่อนภาษี
-  $sub_disc  = '<td style="border:0; padding:3px 8px 3px 8px">';
+  $sub_disc  = '<td style="border:0; border-bottom:solid 1px #333; padding:3px 8px 3px 8px">';
   $sub_disc .=  '<strong>มูลค่าหลังหักส่วนลด</strong>';
 	$sub_disc .=  '<span style="display:block; font-size:8px; margin-top:-4px;">Total After Discount</span>';
   $sub_disc .= '</td>';
-  $sub_disc .= '<td class="middle text-right" style="border:solid 1px #333; border-right:0; border-bottom:0; border-top:0; padding:3px 8px 3px 8px">';
+  $sub_disc .= '<td class="middle text-right" style="border:solid 1px #333; border-right:0; border-top:0; padding:3px 8px 3px 8px">';
   $sub_disc .=  $totalBfTax;
   $sub_disc .= '</td>';
   array_push($subTotal, array($sub_disc));
-
-  //--- ส่วนลดรวม
-  $sub_vat  = '<td style="border:0; border-bottom:solid 1px #333; padding:3px 8px 3px 8px">';
-  $sub_vat .=  '<strong>ภาษีมูลค่าเพิ่ม &nbsp;&nbsp; 0%</strong>';
-	$sub_vat .=  '<span style="display:block; font-size:8px; margin-top:-4px;">VAT</span>';
-  $sub_vat .= '</td>';
-  $sub_vat .= '<td class="middle text-right" style="border:solid 1px #333; border-right:0; border-top:0; padding:3px 8px 3px 8px">';
-  $sub_vat .=  '';
-  $sub_vat .= '</td>';
-  array_push($subTotal, array($sub_vat));
-
+ 
 	//--- ยอดสุทธิ
 	$sub_net  = "";
 	$sub_net .= '<td class="middle text-center" style="border-bottom-left-radius:10px;"><strong>'.$baht_text.'</strong></td>';
