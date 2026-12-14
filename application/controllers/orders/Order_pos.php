@@ -1180,7 +1180,7 @@ class Order_pos extends PS_Controller
               'discount_amount' => $is_free ? ($item->price * $Qty) : $discount['amount'],
               'final_price' => $is_free ? 0.00 : $sell_price,
               'total_amount' => $is_free ? 0.00 : $total_amount,
-              'vat_amount' => $is_free ? 0.00 : ($vat_type == 'N' ? 0.00 : get_vat_amount($total_amount, $detail->vat_rate, 'I')),
+              'vat_amount' => $is_free ? 0.00 : get_vat_amount($total_amount, $detail->vat_rate, 'I'),
               'id_rule' => $is_free ? NULL : $discount['id_rule']
             );
 
@@ -1234,9 +1234,9 @@ class Order_pos extends PS_Controller
   						'final_price' => $is_free ? 0.00 : $sell_price,
   						'total_amount' => $is_free ? 0.00 : $total_amount,
               'vat_type' => $vat_type,
-              'vat_code' => $vat_type == 'N' ? 'S00' : $item->sale_vat_code,
-  						'vat_rate' => $vat_type == 'N' ? 0 : $item->sale_vat_rate,
-  						'vat_amount' => $is_free ? 0.00 : ($vat_type == 'N' ? 0.00 : get_vat_amount($total_amount, $item->sale_vat_rate, 'I')), //-- vat type 'I' => include, E = exclude
+              'vat_code' => $item->sale_vat_code,
+  						'vat_rate' => $item->sale_vat_rate,
+  						'vat_amount' => $is_free ? 0.00 : get_vat_amount($total_amount, $item->sale_vat_rate, 'I'), //-- vat type 'I' => include, E = exclude
   						'is_count' => $item->count_stock,
               'is_free' => $is_free,
               'id_rule' => $is_free ? NULL : $discount['id_rule'],
@@ -1298,13 +1298,8 @@ class Order_pos extends PS_Controller
     $rowCount = 0;
 
     $this->load->model('masters/products_model');
-    $this->load->model('orders/sales_order_model');
-
-    $pos_id = $this->input->post('pos_id');
-    $temp_id = $this->input->post('order_temp_id');
-    $customer_code = $this->input->post('customer_code');
-    $channels_code = $this->input->post('channels_code');
-    $payment_code = $this->input->post('payment_code');
+    $this->load->model('orders/sales_order_model');    
+    $temp_id = $this->input->post('order_temp_id');    
     $so_code = $this->input->post('so_code');
 
     $so = $this->sales_order_model->get($so_code);

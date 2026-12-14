@@ -868,6 +868,8 @@ function addInvoice() {
 		return false;
 	}
 
+	console.log(h);
+	return false;
 	load_in();
 
 	$.ajax({
@@ -1337,7 +1339,7 @@ function recalTotal() {
 		let qty = roundNumber(parseDefault(parseFloat($('#qty-'+no).val()), 0.00), 2);
 		let price = roundNumber(parseDefault(parseFloat($('#price-'+no).val()), 0.00), 2); //--- ราคาขายก่อนส่วนลดรายการ
 		let amount = roundNumber(parseDefault(parseFloat(removeCommas($('#total-'+no).val())), 0.00), 2); //--- มูลค่ารวมหลังส่วนลดรายการของแต่ละ item (qty * (price - discount))
-		let rate = vatType == 'N' ? 0 : parseDefault(parseFloat($('#qty-'+no).data('vatrate')), 0.00); //--- ภาษีของแต่ละ Item
+		let rate = parseDefault(parseFloat($('#qty-'+no).data('vatrate')), 0.00); //--- ภาษีของแต่ละ Item
 
 		if(qty > 0 && price > 0)
 		{

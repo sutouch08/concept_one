@@ -255,14 +255,7 @@ function get_vat_amount($amount, $vat = NULL, $type = 'I')
 
 	if($vat != 0)
 	{
-		if($type == 'E')
-		{
-			$re_vat = $amount * ($vat * 0.01);
-		}
-		else
-		{
-			$re_vat = ($amount * $vat) / (100+$vat);
-		}
+		$re_vat = $type == 'E' ? $amount * ($vat * 0.01) : ($amount * $vat) / (100+$vat);
 	}
 
 	return round($re_vat,6);
