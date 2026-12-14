@@ -867,9 +867,7 @@ function addInvoice() {
 		click = 0;
 		return false;
 	}
-
-	console.log(h);
-	return false;
+	
 	load_in();
 
 	$.ajax({
