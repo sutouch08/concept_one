@@ -350,7 +350,7 @@ class Export
           'LicTradNum' => get_null($order->tax_id),
           'WTSum' => $order->WhtAmount,
           'VatSum' => $vatSum > 0 ? $vatSum : 0, //$order->VatSum,
-          'DiscPrcnt' => $order->DiscPrcnt,
+          'DiscPrcnt' => $order->DiscPrcnt == 0 && $order->DiscSum > 0 ? discountAmountToPercent($order->DiscSum, 1, ($order->DocTotal + $order->DiscSum)) : $order->DiscPrcnt,
           'DiscSum' => $order->DiscSum,
           'DiscSumFC' => 0.00,
           'DocCur' => $order->DocCur,

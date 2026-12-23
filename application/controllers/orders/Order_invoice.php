@@ -1125,8 +1125,10 @@ class Order_invoice extends PS_Controller
                   if($sc === TRUE)
                   {
                     $DocTotal = $totalBefDisc - $DiscSum;
+                    $DiscPrcnt = ($totalBefDisc > 0 && $DiscSum > 0) ? ($DiscSum / $totalBefDisc) * 100 : 0;
 
                     $arr = array(
+                      'DiscPrcnt' => $DiscPrcnt,
                       'DiscSum' => $DiscSum,
                       'VatSum' => $VatSum,
                       'DocTotal' => $ds->vat_type == 'E' ? $DocTotal + $VatSum : $DocTotal
@@ -1262,7 +1264,7 @@ class Order_invoice extends PS_Controller
             $U_BOOKCODE = $pre->U_BOOKCODE;
 
             if( ! empty($code))
-            {              
+            {                     
               $arr = array(
                 'code' => $code,
                 'bookcode' => $bookcode,
@@ -1424,8 +1426,10 @@ class Order_invoice extends PS_Controller
                 if($sc === TRUE)
                 {
                   $DocTotal = $totalBefDisc - $DiscSum;
+                  $discPercent = ($totalBefDisc > 0 && $DiscSum > 0) ? ($DiscSum / $totalBefDisc) * 100 : 0;
 
                   $arr = array(
+                    'DiscPrcnt' => $discPercent,
                     'DiscSum' => $DiscSum,
                     'VatSum' => $VatSum,
                     'DocTotal' => $ds->vat_type == 'E' ? $DocTotal + $VatSum : $DocTotal
@@ -1778,8 +1782,10 @@ class Order_invoice extends PS_Controller
                 {
                   $DocTotal = $totalBefDisc - $DiscSum;
                   $DocTotal = $ds->vat_type == 'E' ? $DocTotal + $VatSum : $DocTotal;
+                  $DiscPrcnt = ($totalBefDisc > 0 && $DiscSum > 0) ? ($DiscSum / $totalBefDisc) * 100 : 0;
 
                   $arr = array(
+                    'DiscPrcnt' => $DiscPrcnt,
                     'DiscSum' => $DiscSum,
                     'VatSum' => $VatSum,
                     'DocTotal' => $DocTotal
@@ -2152,8 +2158,10 @@ class Order_invoice extends PS_Controller
                   if($sc === TRUE)
                   {
                     $DocTotal = $totalBefDisc - $DiscSum;
+                    $DiscPrcnt = ($totalBefDisc > 0 && $DiscSum > 0) ? ($DiscSum / $totalBefDisc) * 100 : 0;
 
                     $arr = array(
+                      'DiscPrcnt' => $DiscPrcnt,
                       'DiscSum' => $DiscSum,
                       'VatSum' => $VatSum,
                       'DocTotal' => $order->vat_type == 'E' ? $DocTotal + $VatSum : $DocTotal
