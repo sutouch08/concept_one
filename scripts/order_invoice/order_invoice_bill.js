@@ -37,6 +37,9 @@ function toggleVatType() {
   else {
     $('#bill-vat').removeClass('hide');
     $('#bill-wht').removeClass('hide');
+
+		let label = type == 'E' ? 'Exclude' : 'Include';
+		$('#vat-type-label').val(label);
   }
 
   recalTotal();
